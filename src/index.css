@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode — Gallery Alabaster */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 210 40% 98%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 203 89% 32%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 203 89% 47%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 203 89% 32%;
+    --chart-1: 203 89% 32%;
+    --chart-2: 142 71% 40%;
+    --chart-3: 0 84% 60%;
+    --chart-4: 43 74% 55%;
+    --chart-5: 280 65% 55%;
+    --radius: 0.5rem;
+    --font-heading: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 203 89% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 94%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 203 89% 32%;
+    --panel-surface: 210 40% 99%;
+    --panel-border: 214 32% 90%;
+    --grid-line: 214 32% 93%;
+  }
+
+  .dark {
+    /* Dark Mode — Obsidian Cobalt */
+    --background: 224 71% 4%;
+    --foreground: 213 27% 88%;
+    --card: 222 47% 9%;
+    --card-foreground: 213 27% 88%;
+    --popover: 222 47% 7%;
+    --popover-foreground: 213 27% 88%;
+    --primary: 187 85% 53%;
+    --primary-foreground: 224 71% 4%;
+    --primary-glow: 187 85% 53%;
+    --secondary: 222 47% 13%;
+    --secondary-foreground: 213 27% 88%;
+    --muted: 222 47% 13%;
+    --muted-foreground: 215 20% 58%;
+    --accent: 222 47% 16%;
+    --accent-foreground: 213 27% 88%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --border: 222 47% 16%;
+    --input: 222 47% 18%;
+    --ring: 187 85% 53%;
+    --chart-1: 187 85% 53%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 0 72% 51%;
+    --chart-4: 43 74% 60%;
+    --chart-5: 280 65% 60%;
+    --sidebar-background: 224 71% 5%;
+    --sidebar-foreground: 213 27% 88%;
+    --sidebar-primary: 187 85% 53%;
+    --sidebar-primary-foreground: 224 71% 4%;
+    --sidebar-accent: 222 47% 12%;
+    --sidebar-accent-foreground: 213 27% 88%;
+    --sidebar-border: 222 47% 14%;
+    --sidebar-ring: 187 85% 53%;
+    --panel-surface: 222 47% 8%;
+    --panel-border: 222 47% 15%;
+    --grid-line: 222 47% 14%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px hsl(var(--primary-glow) / 0.5);
+  }
+
+  .panel {
+    background: hsl(var(--panel-surface));
+    border: 1px solid hsl(var(--panel-border));
+    border-radius: var(--radius);
+  }
+
+  .panel-glow {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.15), 0 0 24px hsl(var(--primary) / 0.08);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 12px hsl(var(--primary-glow) / 0.3), inset 0 0 1px hsl(var(--primary) / 0.2);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  .animate-flicker {
+    animation: flicker 0.15s ease-in-out;
+  }
+
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -20; }
+  }
+
+  .animate-dash {
+    animation: dash-flow 1s linear infinite;
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--grid-line) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.5) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
