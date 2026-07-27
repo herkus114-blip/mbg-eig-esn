@@ -12,7 +12,7 @@ import MT5Terminal from '@/pages/MT5Terminal';
 import Forex from '@/pages/Forex';
 import Stocks from '@/pages/Stocks';
 import Commodities from '@/pages/Commodities';
-import RWAAssets from '@/pages/RWAAssets';
+import RWAAssets from '@/pages/RWAssets';
 import AIIntelligence from '@/pages/AIIntelligence';
 import Treasury from '@/pages/Treasury';
 import SettlementNetwork from '@/pages/SettlementNetwork';
